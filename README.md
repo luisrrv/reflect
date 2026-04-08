@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Reflect
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time 3D chrome orb that reflects its environment. Built with React, TypeScript, and Three.js.
 
-Currently, two official plugins are available:
+Toggle your webcam to see yourself in the reflection — the orb dynamically maps your camera feed onto an environment sphere, creating a live mirror effect.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Reflective chrome orb with physically-based materials (metalness, clearcoat, roughness)
+- Real-time cube camera environment mapping
+- Webcam integration — camera feed becomes the reflected environment
+- Orbit controls (horizontal rotation with damping)
+- Procedural star field and textured rock floor
+- Smooth fade transitions between static and webcam environments
+- Camera never records or stores anything
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- **React 19** — UI and state
+- **Three.js** — 3D rendering, PBR materials, cube camera reflections
+- **TypeScript** — type safety
+- **Vite** — build tooling
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Running locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Opens at `localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Textures
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Place rock texture maps in `public/textures/rock/`:
+
+- `color.jpg`
+- `normal.jpg`
+- `roughness.jpg`
+- `ao.jpg`
+- `displacement.jpg`
+
+## Deploy
+
+Hosted on Netlify. Push to `main` triggers auto-deploy.
+
+## Author
+
+[luisrrv](https://github.com/luisrrv) · [rodluis.com](https://rodluis.com)
